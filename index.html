@@ -42,11 +42,13 @@
     <link rel="shortcut icon" href="/temple-images/temple-logo.jpg" />
     <link rel="apple-touch-icon" href="/temple-images/temple-logo.jpg" />
 
-    <!-- Performance & Preconnect -->
+    <!-- Performance, Preconnect & Preload -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="dns-prefetch" href="https://firestore.googleapis.com" />
     <link rel="dns-prefetch" href="https://identitytoolkit.googleapis.com" />
+    <link rel="preload" as="image" href="/temple-images/temple-hero-banner.jpg" fetchpriority="high" />
+    <link rel="preload" as="image" href="/temple-images/temple-logo.jpg" fetchpriority="high" />
 
     <!-- Security Headers -->
     <meta http-equiv="X-Content-Type-Options" content="nosniff" />

@@ -6,7 +6,15 @@ import { DEFAULT_SITE_SETTINGS, SiteSettings } from "../data/siteSettingsData";
 import { motion, AnimatePresence } from "motion/react";
 
 export function MainLayout() {
-  const [settings, setSettings] = useState<SiteSettings>(DEFAULT_SITE_SETTINGS);
+  const [settings, setSettings] = useState<SiteSettings>(() => {
+    if (typeof window !== "undefined") {
+      try {
+        const stored = localStorage.getItem("temple_site_settings");
+        if (stored) return { ...DEFAULT_SITE_SETTINGS, ...JSON.parse(stored) };
+      } catch {}
+    }
+    return DEFAULT_SITE_SETTINGS;
+  });
 
   const loadSettings = () => {
     settingsAPI.get().then((res) => {
@@ -48,14 +56,10 @@ export function MainLayout() {
   return (
     <div className="min-h-screen flex flex-col bg-[#FFF8DC] overflow-x-hidden w-full">
       {/* Scrolling Announcement Bar */}
-      <div className="bg-[#8B0000] text-[#FFD700] py-2 overflow-hidden">
-        <motion.div
-          className="whitespace-nowrap"
-          animate={{ x: [1000, -1000] }}
-          transition={{ duration: 30, repeat: Infinity, ease: "linear" }}
-        >
+      <div className="bg-[#8B0000] text-[#FFD700] py-2 overflow-hidden select-none">
+        <div className="whitespace-nowrap animate-smooth-marquee">
           {settings.marqueeText}
-        </motion.div>
+        </div>
       </div>
 
       {/* Header */}

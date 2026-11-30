@@ -20,7 +20,15 @@ import { settingsAPI, onTempleDataChange } from "../utils/api";
 import { DEFAULT_SITE_SETTINGS, SiteSettings } from "../data/siteSettingsData";
 
 export function HomePage() {
-  const [settings, setSettings] = useState<SiteSettings>(DEFAULT_SITE_SETTINGS);
+  const [settings, setSettings] = useState<SiteSettings>(() => {
+    if (typeof window !== "undefined") {
+      try {
+        const stored = localStorage.getItem("temple_site_settings");
+        if (stored) return { ...DEFAULT_SITE_SETTINGS, ...JSON.parse(stored) };
+      } catch {}
+    }
+    return DEFAULT_SITE_SETTINGS;
+  });
 
   const loadSettings = () => {
     settingsAPI.get().then((res) => {
@@ -128,13 +136,8 @@ export function HomePage() {
 
         <div className="relative container mx-auto px-4 lg:px-8">
           <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-            {/* Left Column: Heading, Intro, CTAs */}
-            <motion.div
-              initial={{ opacity: 0, y: 25 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7 }}
-              className="lg:col-span-7 text-left"
-            >
+            {/* Left Column: Heading, Intro, CTAs - Instant High-Speed Display */}
+            <div className="lg:col-span-7 text-left">
               {/* Spiritual Top Pill */}
               <div className="inline-flex items-center gap-1.5 sm:gap-2 bg-[#FFD700] text-[#8B0000] px-3 sm:px-3.5 py-1 sm:py-1.5 rounded-full text-xs sm:text-sm font-bold mb-2.5 sm:mb-3 shadow-lg border border-[#FFA500]/60">
                 <span>🕉️</span>
@@ -198,16 +201,11 @@ export function HomePage() {
                   <span>நேரடி ஒளிபரப்பு</span>
                 </Link>
               </div>
-            </motion.div>
+            </div>
 
-            {/* Right Column: Floating Glassmorphism Countdown & Schedule Card */}
-            <motion.div
-              initial={{ opacity: 0, scale: 0.95 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.7, delay: 0.2 }}
-              className="lg:col-span-5"
-            >
-              <div className="bg-black/60 backdrop-blur-xl border-2 border-[#FFD700]/70 rounded-3xl p-5 sm:p-6 text-white shadow-2xl">
+            {/* Right Column: Floating Countdown & Schedule Card - Instant High-Speed Display */}
+            <div className="lg:col-span-5">
+              <div className="bg-[#1A0000]/85 backdrop-blur-md border-2 border-[#FFD700]/70 rounded-3xl p-5 sm:p-6 text-white shadow-2xl">
                 {/* Festival Header */}
                 <div className="text-center pb-4 border-b border-white/15">
                   <span className="inline-block bg-[#8B0000] text-[#FFD700] text-[11px] font-bold px-3 py-0.5 rounded-full uppercase tracking-wider mb-1.5 border border-[#FFD700]/50">
@@ -275,7 +273,7 @@ export function HomePage() {
                   </a>
                 </div>
               </div>
-            </motion.div>
+            </div>
           </div>
         </div>
       </section>

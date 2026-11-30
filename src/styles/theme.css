@@ -186,3 +186,18 @@
     line-height: 1.5;
   }
 }
+
+@keyframes smoothMarquee {
+  0% {
+    transform: translate3d(100%, 0, 0);
+  }
+  100% {
+    transform: translate3d(-100%, 0, 0);
+  }
+}
+
+.animate-smooth-marquee {
+  display: inline-block;
+  will-change: transform;
+  animation: smoothMarquee 32s linear infinite;
+}
