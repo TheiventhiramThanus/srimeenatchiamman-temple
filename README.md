@@ -71,11 +71,7 @@ pnpm run build
 
 ---
 
-## 🏛️ நிர்வாக அணுகல் (Admin Credentials)
 
-- **URL**: `/admin`
-- **Username**: `srimeenadchiamman`
-- **Password**: `srimeenadchiamman`
 
 ---
 
