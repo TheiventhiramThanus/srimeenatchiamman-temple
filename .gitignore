@@ -53,3 +53,5 @@ dist-ssr/
 # Temporary files
 scratch/
 tmp/
+
+.firebase/
