@@ -254,58 +254,62 @@ export function BookReaderPage() {
       <div className="flex-1 flex overflow-hidden relative">
         {/* Left / Main Page Viewer */}
         <main className="flex-1 flex flex-col items-center justify-between p-2 sm:p-4 overflow-auto">
-          {/* Floating Fixed Navigation Arrows for fast page flip */}
-          <button
-            onClick={prevPage}
-            disabled={currentPage <= 1}
-            className={`fixed left-2 sm:left-6 md:left-8 top-1/2 -translate-y-1/2 z-50 w-11 h-11 sm:w-14 sm:h-14 rounded-full bg-[#8B0000] text-[#FFD700] border-2 border-[#FFD700] shadow-[0_10px_25px_rgba(0,0,0,0.4)] flex items-center justify-center transition-all duration-200 ${
-              currentPage <= 1 
-                ? "opacity-25 cursor-not-allowed pointer-events-none" 
-                : "hover:bg-[#660000] hover:scale-110 hover:shadow-[0_0_20px_rgba(255,215,0,0.5)] active:scale-95 cursor-pointer"
-            }`}
-            title="முந்தைய பக்கம் (Previous Page - Arrow Left)"
-            aria-label="முந்தைய பக்கம்"
-          >
-            <ChevronLeft className="w-6 h-6 sm:w-8 sm:h-8 stroke-[2.5]" />
-          </button>
+          {/* Page Image Display Container with Navigation Buttons directly beside the book */}
+          <div className="flex-1 flex items-center justify-center w-full my-auto py-2 px-1 sm:px-4">
+            <div className="flex items-center justify-center gap-2 sm:gap-4 md:gap-6 max-w-full">
+              {/* Previous Button - Left beside book */}
+              <button
+                onClick={prevPage}
+                disabled={currentPage <= 1}
+                className={`shrink-0 w-10 h-10 sm:w-12 sm:h-12 md:w-14 md:h-14 rounded-full bg-[#8B0000] text-[#FFD700] border-2 border-[#FFD700] shadow-[0_8px_20px_rgba(0,0,0,0.35)] flex items-center justify-center transition-all duration-200 ${
+                  currentPage <= 1 
+                    ? "opacity-25 cursor-not-allowed pointer-events-none" 
+                    : "hover:bg-[#660000] hover:scale-110 hover:shadow-[0_0_15px_rgba(255,215,0,0.6)] active:scale-95 cursor-pointer"
+                }`}
+                title="முந்தைய பக்கம் (Previous Page - Arrow Left)"
+                aria-label="முந்தைய பக்கம்"
+              >
+                <ChevronLeft className="w-5 h-5 sm:w-7 sm:h-7 md:w-8 md:h-8 stroke-[2.5]" />
+              </button>
 
-          <button
-            onClick={nextPage}
-            disabled={currentPage >= TOTAL_PAGES}
-            className={`fixed right-2 sm:right-6 md:right-8 top-1/2 -translate-y-1/2 z-50 w-11 h-11 sm:w-14 sm:h-14 rounded-full bg-[#8B0000] text-[#FFD700] border-2 border-[#FFD700] shadow-[0_10px_25px_rgba(0,0,0,0.4)] flex items-center justify-center transition-all duration-200 ${
-              currentPage >= TOTAL_PAGES 
-                ? "opacity-25 cursor-not-allowed pointer-events-none" 
-                : "hover:bg-[#660000] hover:scale-110 hover:shadow-[0_0_20px_rgba(255,215,0,0.5)] active:scale-95 cursor-pointer"
-            }`}
-            title="அடுத்த பக்கம் (Next Page - Arrow Right)"
-            aria-label="அடுத்த பக்கம்"
-          >
-            <ChevronRight className="w-6 h-6 sm:w-8 sm:h-8 stroke-[2.5]" />
-          </button>
+              {/* Book Page Image */}
+              <motion.div
+                key={currentPage}
+                initial={{ opacity: 0.8, scale: 0.98 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ duration: 0.2 }}
+                className="relative rounded-xl shadow-2xl overflow-hidden bg-white border-2 border-[#FFD700]/70 max-w-full flex items-center justify-center"
+                style={{
+                  transform: `scale(${zoomLevel})`,
+                  transformOrigin: "center center",
+                  transition: "transform 0.2s ease-out",
+                }}
+              >
+                <img
+                  ref={imageRef}
+                  src={`/books/pages/page-${currentPage}.jpg`}
+                  alt={`சிறப்பு மலர் 2016 - பக்கம் ${currentPage}`}
+                  className="max-h-[75vh] md:max-h-[78vh] w-auto object-contain select-none shadow-inner"
+                  loading="eager"
+                  onLoad={() => setIsLoading(false)}
+                />
+              </motion.div>
 
-          {/* Page Image Display Container */}
-          <div className="flex-1 flex items-center justify-center w-full my-auto py-2">
-            <motion.div
-              key={currentPage}
-              initial={{ opacity: 0.8, scale: 0.98 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.2 }}
-              className="relative rounded-xl shadow-2xl overflow-hidden bg-white border-2 border-[#FFD700]/70 max-w-full flex items-center justify-center"
-              style={{
-                transform: `scale(${zoomLevel})`,
-                transformOrigin: "center center",
-                transition: "transform 0.2s ease-out",
-              }}
-            >
-              <img
-                ref={imageRef}
-                src={`/books/pages/page-${currentPage}.jpg`}
-                alt={`சிறப்பு மலர் 2016 - பக்கம் ${currentPage}`}
-                className="max-h-[75vh] md:max-h-[78vh] w-auto object-contain select-none shadow-inner"
-                loading="eager"
-                onLoad={() => setIsLoading(false)}
-              />
-            </motion.div>
+              {/* Next Button - Right beside book */}
+              <button
+                onClick={nextPage}
+                disabled={currentPage >= TOTAL_PAGES}
+                className={`shrink-0 w-10 h-10 sm:w-12 sm:h-12 md:w-14 md:h-14 rounded-full bg-[#8B0000] text-[#FFD700] border-2 border-[#FFD700] shadow-[0_8px_20px_rgba(0,0,0,0.35)] flex items-center justify-center transition-all duration-200 ${
+                  currentPage >= TOTAL_PAGES 
+                    ? "opacity-25 cursor-not-allowed pointer-events-none" 
+                    : "hover:bg-[#660000] hover:scale-110 hover:shadow-[0_0_15px_rgba(255,215,0,0.6)] active:scale-95 cursor-pointer"
+                }`}
+                title="அடுத்த பக்கம் (Next Page - Arrow Right)"
+                aria-label="அடுத்த பக்கம்"
+              >
+                <ChevronRight className="w-5 h-5 sm:w-7 sm:h-7 md:w-8 md:h-8 stroke-[2.5]" />
+              </button>
+            </div>
           </div>
 
           {/* Bottom Floating Navigation Toolbar */}
