@@ -122,16 +122,15 @@ export function HomePage() {
       <section className="relative min-h-[580px] md:min-h-[calc(100vh-80px)] py-8 sm:py-12 md:py-16 lg:py-20 flex items-center overflow-hidden">
         {/* Background Image with optimized gradient overlay */}
         <div
-          className="absolute inset-0 bg-cover bg-[center_bottom] md:bg-[right_bottom]"
+          className="absolute inset-0 bg-cover bg-[75%_bottom] sm:bg-[70%_bottom] md:bg-[right_bottom]"
           style={{
             backgroundImage: `url('/temple-images/temple-hero-banner.jpg')`,
           }}
         >
           {/* Desktop Overlay: Natural maroon gradient on left text area, keeping the temple vibrant on the right */}
           <div className="absolute inset-0 bg-gradient-to-r from-[#4A0000]/95 via-[#700000]/80 via-35% via-transparent to-transparent hidden md:block"></div>
-          {/* Mobile Overlay: Deep spiritual maroon/dark vignette for 100% crystal-clear readability */}
-          <div className="absolute inset-0 bg-black/40 md:hidden"></div>
-          <div className="absolute inset-0 bg-gradient-to-b from-[#500000]/90 via-black/75 to-black/92 md:hidden"></div>
+          {/* Mobile Overlay: Balanced transparent gradient so the temple image is clearly visible behind the text */}
+          <div className="absolute inset-0 bg-gradient-to-b from-[#4A0000]/60 via-[#380000]/45 to-[#2A0000]/75 md:hidden"></div>
         </div>
 
         <div className="relative container mx-auto px-4 lg:px-8">
